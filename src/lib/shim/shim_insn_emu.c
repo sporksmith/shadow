@@ -78,6 +78,7 @@ static void _shim_insn_emu_handle_sigsegv(int sig, siginfo_t* info, void* voidUc
             uint64_t rax, rdx;
             uint64_t rip = regs[REG_RIP];
             Tsc_emulateRdtsc(&tsc, &rax, &rdx, &rip, nanos);
+            warning("nanos:%llu rax:%llu  dx:%llu", nanos, rax, rdx);
             regs[REG_RDX] = rdx;
             regs[REG_RAX] = rax;
             regs[REG_RIP] = rip;
